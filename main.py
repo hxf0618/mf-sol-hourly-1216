@@ -36,7 +36,10 @@ TOP_K = 3              # strongest trending symbols held at once
 MAX_WEIGHT = 0.24      # per-symbol target ceiling (cap is 25%)
 MIN_WEIGHT = 0.14      # per-symbol target floor after volatility scaling
 DEFENSIVE = {"WETH": 0.12, "SOL": 0.12}
-STOP_FROM_COST = 0.95  # sell if worth <= 95% of cost
+STOP_FROM_COST = 0.955  # sell if worth <= 95.5% of cost
+# Revision: dev replay showed the -5% stop firing on noise inside
+# otherwise intact trends; -4.5% cuts broken trends a bar sooner
+# while the 2% no-trade band still keeps churn (and fees) down.
 TRAILING_STOP = 0.94   # sell if worth <= 94% of peak value since entry
 CHURN_BAND = 0.02      # ignore target gaps smaller than 2% of equity
 MAX_SLIPPAGE_BPS = 250
